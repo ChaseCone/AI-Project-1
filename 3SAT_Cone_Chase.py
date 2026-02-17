@@ -28,8 +28,8 @@ def Fitness(individual, clauses):
     satisfiedCount = 0
     for clause in clauses:
         clauseSatisfied = False
-        for varIndex, isPos in clause:
-            value = individual[varIndex]
+        for i, isPos in clause:
+            value = individual[i]
             literalVal = value if isPos else not value
             if literalVal:
                 clauseSatisfied = True
@@ -82,7 +82,7 @@ def GeneticAlgorithm(clauses, numVars, populationSize, maxGenerations, mutationR
             bestFitnessEver = currentBestFitness
             bestIndividual = population[fitnesses.index(currentBestFitness)]
 
-            fitnessHistory.append(bestFitnessEver)
+        fitnessHistory.append(bestFitnessEver)
 
         print(f"Generation {generation} | Best fitness: {bestFitnessEver}")
         if bestFitnessEver == len(clauses):
@@ -94,10 +94,7 @@ def GeneticAlgorithm(clauses, numVars, populationSize, maxGenerations, mutationR
         for i in range(populationSize):
             parent1, parent2 = WeightedRandomChoices(population, weights, 2)
             child = Reproduce(parent1, parent2)
-
-            #Mutate
-            if random.random() < mutationRate:
-                child = Mutate(child, mutationRate)
+            child = Mutate(child, mutationRate)
 
 
             populationNew.append(child)
@@ -107,6 +104,8 @@ def GeneticAlgorithm(clauses, numVars, populationSize, maxGenerations, mutationR
 
 
 clauses, maxVar = ReadFile("3SAT_100_100.txt")
+
+print (clauses)
 
 startTime = time.time()
 solution, bestFitness, fitnessHistory = GeneticAlgorithm(clauses, maxVar, 250, 5000, 0.05)
